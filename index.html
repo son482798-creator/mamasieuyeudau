@@ -1,186 +1,96 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="vi">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>💌 Gửi Mẹ Yêu Dấu Của Con 20/10 💌</title>
-    <style>
-        /* 1. Thiết lập cơ bản và Font */
-        body {
-            margin: 0;
-            padding: 0;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            color: #fff;
-            text-align: center;
-            overflow: hidden;
-            position: relative;
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-        }
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Trang chữ rơi - Chúc Mẹ 20-10</title>
+  <style>
+    :root{
+      --bg:#000;
+      --pink:#ff4da6;
+      --light:#ffd6ea;
+      --font:monospace;
+    }
+    html,body{height:100%;margin:0;background:var(--bg);font-family:var(--font);overflow:hidden;color:var(--light)}
 
-        /* 2. Nền Gradient Động (Tông màu ấm hơn cho Mẹ) */
-        body::before {
-            content: '';
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 200%;
-            height: 200%;
-            background: linear-gradient(135deg, #fdf5e6, #ffe0b2, #ffab91, #d84315); /* Kem, Vàng nhạt, Cam nhạt, Cam đậm */
-            background-size: 400% 400%;
-            animation: moveGradient 15s ease infinite;
-            z-index: -2;
-        }
+    .column{position:absolute;top:0;bottom:0;width:2em;overflow:hidden;animation: fall 6s linear infinite;}
+    .char{display:block;font-size:20px;color:var(--pink);text-shadow:0 0 8px var(--pink);}
 
-        @keyframes moveGradient {
-            0% { background-position: 0% 50%; }
-            50% { background-position: 100% 50%; }
-            100% { background-position: 0% 50%; }
-        }
+    @keyframes fall {
+      0%{transform:translateY(-100%)}
+      100%{transform:translateY(100%)}
+    }
 
-        /* 3. Khung nội dung chính */
-        .content {
-            position: relative;
-            z-index: 1;
-            padding: 20px;
-        }
+    .overlay{position:fixed;inset:0;display:grid;place-items:center;z-index:10;pointer-events:none}
+    .card{background:rgba(255,77,166,0.1);border:1px solid rgba(255,77,166,0.4);padding:36px 48px;border-radius:20px;backdrop-filter:blur(6px);text-align:center;transform:scale(0.8);opacity:0;transition:all .45s ease}
+    .card h1{margin:0;font-size:44px;color:var(--pink)}
+    .card p{margin-top:12px;color:var(--light);font-weight:600}
+    .show{opacity:1;transform:scale(1)}
 
-        .card {
-            background-color: rgba(255, 255, 255, 0.95);
-            color: #5d4037; /* Nâu đất */
-            padding: 40px 60px;
-            border-radius: 20px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
-            max-width: 800px;
-            width: 90%;
-            animation: fadeInCard 1.2s forwards cubic-bezier(0.175, 0.885, 0.32, 1.275);
-            border: 4px solid #d84315; /* Viền cam đất */
-        }
-
-        h1 {
-            color: #bf360c; /* Cam đậm */
-            font-size: 3.5em;
-            margin-bottom: 10px;
-            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.1);
-            animation: scaleIn 1s forwards ease-out;
-            animation-delay: 0.2s;
-        }
-        h2 {
-            color: #e65100; /* Cam sáng */
-            font-size: 1.8em;
-            margin-top: 0;
-            margin-bottom: 30px;
-            opacity: 1; 
-            animation: none;
-        }
-
-        p {
-            font-size: 1.2em;
-            line-height: 1.8;
-            color: #3e2723; /* Nâu sẫm */
-            margin-bottom: 20px;
-            opacity: 1; 
-            animation: none;
-            text-align: left; /* ĐIỀU CHỈNH: CĂN LỀ TRÁI (NGANG) */
-            padding-left: 15px; 
-            border-left: 3px solid #ffab91; /* Gạch dọc trang trí */
-            font-style: italic;
-        }
-        
-        p:last-of-type {
-            font-weight: bold; 
-            color: #d84315;
-            text-align: center; 
-            border-left: none; 
-            padding-left: 0;
-            font-style: normal;
-        }
-
-
-        .signature {
-            margin-top: 30px;
-            font-weight: bold;
-            color: #e65100;
-            font-size: 1.7em;
-            border-top: 2px dashed #ffab91;
-            padding-top: 10px;
-            opacity: 1; 
-            animation: none;
-        }
-
-        /* 4. Hiệu ứng Lấp lánh (Sparkle / Hạt bụi) */
-        .sparkle {
-            position: fixed;
-            background-color: rgba(255, 255, 255, 0.8);
-            border-radius: 50%;
-            opacity: 0;
-            animation: twinkle 5s linear infinite;
-            z-index: 0; 
-        }
-        /* [Giữ nguyên các thiết lập sparkle...] */
-        .sparkle:nth-child(1) { width: 4px; height: 4px; top: 10%; left: 15%; animation-delay: 0s; }
-        .sparkle:nth-child(2) { width: 3px; height: 3px; top: 25%; left: 80%; animation-delay: 1s; }
-        .sparkle:nth-child(3) { width: 5px; height: 5px; top: 50%; left: 30%; animation-delay: 2s; }
-        .sparkle:nth-child(4) { width: 2px; height: 2px; top: 70%; left: 60%; animation-delay: 3s; }
-        .sparkle:nth-child(5) { width: 4px; height: 4px; top: 85%; left: 20%; animation-delay: 4s; }
-        .sparkle:nth-child(6) { width: 3px; height: 3px; top: 5%; left: 50%; animation-delay: 0.5s; }
-        .sparkle:nth-child(7) { width: 5px; height: 5px; top: 40%; left: 90%; animation-delay: 2.5s; }
-        .sparkle:nth-child(8) { width: 4px; height: 4px; top: 90%; left: 50%; animation-delay: 1.5s; }
-        .sparkle:nth-child(9) { width: 3px; height: 3px; top: 20%; left: 5%; animation-delay: 3.5s; }
-        .sparkle:nth-child(10) { width: 5px; height: 5px; top: 60%; left: 75%; animation-delay: 0.8s; }
-
-
-        /* 5. Keyframes */
-        @keyframes fadeInCard {
-            0% { transform: scale(0.9) translateY(50px); opacity: 0; }
-            100% { transform: scale(1) translateY(0); opacity: 1; }
-        }
-        @keyframes scaleIn {
-            0% { transform: scale(0); opacity: 0; }
-            100% { transform: scale(1); opacity: 1; }
-        }
-        @keyframes twinkle {
-            0% { opacity: 0; transform: scale(0.5); }
-            50% { opacity: 1; transform: scale(1.2); }
-            100% { opacity: 0; transform: scale(0.5); }
-        }
-
-    </style>
+    @media (max-width:600px){.card h1{font-size:28px}.card{padding:22px 20px}}
+  </style>
 </head>
 <body>
-    
-    <div class="sparkle"></div>
-    <div class="sparkle"></div>
-    <div class="sparkle"></div>
-    <div class="sparkle"></div>
-    <div class="sparkle"></div>
-    <div class="sparkle"></div>
-    <div class="sparkle"></div>
-    <div class="sparkle"></div>
-    <div class="sparkle"></div>
-    <div class="sparkle"></div>
-
-    
-<div class="content">
-        <div class="card">
-            <h1>MẸ YÊU DẤU CỦA CON</h1>
-            <h2>Chúc Mừng Ngày Phụ Nữ Việt Nam 20/10</h2>
-
-            <p>💖 Mẹ ơi, nhân ngày 20/10, con xin gửi đến Mẹ, người phụ nữ tuyệt vời nhất của con, tất cả tình yêu thương và lòng biết ơn sâu sắc nhất.</p>
-
-            <p>💖 Con cảm ơn Mẹ vì đã hy sinh, vất vả nuôi dưỡng và luôn là điểm tựa vững chắc cho con. Tình yêu và sự chăm sóc của Mẹ là món quà vô giá mà con luôn trân trọng.</p>
-
-            <p>💖 Con chúc Mẹ yêu luôn dồi dào sức khỏe, giữ mãi nụ cười rạng rỡ và sống thật vui vẻ, an yên bên gia đình mình Mẹ nhé.</p>
-
-            <p>Mẹ mãi là nữ hoàng trong trái tim con! Con yêu Mẹ!</p>
-
-            <div class="signature">
-                Con của Mẹ
-            </div>
-        </div>
+  <div id="matrix"></div>
+  <div class="overlay" id="overlay">
+    <div class="card" id="card">
+      <h1>Mẹ yêu của con 💖</h1>
+      <p>Chúc Mẹ 20-10 thật vui và hạnh phúc!</p>
     </div>
+  </div>
+
+  <script>
+  const messages = [
+    // Các dòng chữ rơi đã được đổi thành lời chúc Mẹ
+    'con yêu mẹ',
+    'mẹ tuyệt vời nhất',
+    'happy 20-10 mẹ',
+    'mẹ là số một',
+    'con nhớ mẹ',
+    'yêu mẹ nhiều lắm',
+    'mẹ mãi xinh đẹp',
+    'chúc mẹ thật vui',
+    'mẹ ơi',
+    'mãi mãi bên mẹ',
+    'con thương mẹ',
+    'mẹ là tất cả'
+  ];
+
+    const matrix = document.getElementById('matrix');
+    const width = window.innerWidth;
+    const numCols = Math.floor(width / 40);
+
+    function randomMsg(){
+      return messages[Math.floor(Math.random()*messages.length)];
+    }
+
+    function createColumn(x){
+      const col = document.createElement('div');
+      col.className = 'column';
+      col.style.left = x*40 + 'px';
+      col.style.animationDuration = (4 + Math.random()*4)+'s';
+
+      const msg = randomMsg();
+      for(let ch of msg){
+        const span = document.createElement('span');
+        span.className = 'char';
+        span.textContent = ch;
+        col.appendChild(span);
+      }
+      matrix.appendChild(col);
+
+      setTimeout(()=> col.remove(), 8000);
+    }
+
+    setInterval(()=>{
+      const x = Math.floor(Math.random()*numCols);
+      createColumn(x);
+    }, 120);
+
+    setTimeout(()=>{
+      const card = document.getElementById('card');
+      card.classList.add('show');
+    }, 9000);
+  </script>
 </body>
 </html>
